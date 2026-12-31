@@ -43,7 +43,12 @@ def extract_text_from_pdf(uploaded_file):
 def extract_invoice_details(invoice_text):
     """Use Gemini AI to extract structured invoice information."""
 
+    import streamlit as st
+
     api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        api_key = st.secrets.get("GEMINI_API_KEY")
 
     if not api_key:
         return None, "Gemini API key is missing. Check your .env file."
